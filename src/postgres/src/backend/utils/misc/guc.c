@@ -4789,6 +4789,20 @@ static struct config_int ConfigureNamesInt[] =
 	},
 
 	{
+		{"yb_walsender_records_per_flush", PGC_USERSET, DEVELOPER_OPTIONS,
+			gettext_noop("Number of records a walsender sends between flushes"
+						 " of its output and checks for replies from the"
+						 " client."),
+			gettext_noop("1 flushes after every record. A larger value sends"
+						 " the records of a batch in fewer, larger writes."),
+			0
+		},
+		&yb_walsender_records_per_flush,
+		1, 1, 100000,
+		NULL, NULL, NULL
+	},
+
+	{
 		{"yb_test_cdc_table_reader_batch_rows", PGC_SUSET, DEVELOPER_OPTIONS,
 			gettext_noop("Rows a walsender reads from pg_yb_cdc_changes in one query. "
 						 "0 uses the default. Only for tests."),

@@ -1237,6 +1237,17 @@ AckFilteredOrSkippedTransactions(void)
 	SpinLockRelease(&MyReplicationSlot->mutex);
 }
 
+/*
+ * Whether the next YBCReadRecord returns a record that is already in hand,
+ * without fetching a batch from the source.
+ */
+bool
+YBCHasCachedRecord(void)
+{
+	return cached_records != NULL &&
+		cached_records_last_sent_row_idx < cached_records->row_count;
+}
+
 XLogRecPtr
 YBCGetFlushRecPtr(void)
 {
