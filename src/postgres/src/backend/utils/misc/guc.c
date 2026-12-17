@@ -2877,6 +2877,19 @@ static struct config_bool ConfigureNamesBool[] =
 	},
 
 	{
+		{"yb_use_table_based_cdc", PGC_SUSET, DEVELOPER_OPTIONS,
+			gettext_noop("Read the changes of a HYBRID_TIME replication slot from "
+						 "the table public.pg_yb_cdc_changes instead of the CDC "
+						 "service."),
+			NULL,
+			GUC_NOT_IN_SAMPLE
+		},
+		&yb_use_table_based_cdc,
+		false,
+		NULL, NULL, NULL
+	},
+
+	{
 		{"yb_enable_replication_slot_exclusive_lock", PGC_SUSET, DEVELOPER_OPTIONS,
 			gettext_noop("Acquire a cluster-wide exclusive advisory lock while a "
 						 "replication slot is in use so that only one consumer can "
@@ -4772,6 +4785,18 @@ static struct config_int ConfigureNamesInt[] =
 		},
 		&yb_walsender_poll_sleep_duration_nonempty_ms,
 		1, 0, INT_MAX,
+		NULL, NULL, NULL
+	},
+
+	{
+		{"yb_test_cdc_table_reader_batch_rows", PGC_SUSET, DEVELOPER_OPTIONS,
+			gettext_noop("Rows a walsender reads from pg_yb_cdc_changes in one query. "
+						 "0 uses the default. Only for tests."),
+			NULL,
+			GUC_NOT_IN_SAMPLE
+		},
+		&yb_test_cdc_table_reader_batch_rows,
+		0, 0, INT_MAX,
 		NULL, NULL, NULL
 	},
 
