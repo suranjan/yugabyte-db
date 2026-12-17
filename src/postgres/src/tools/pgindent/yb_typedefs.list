@@ -208,6 +208,7 @@ YbQueryDiagnosticsStatusType
 YbQueryState
 YbRange
 YbReCacheInfo
+YbReaderReplicaIdentity
 YbRegisterOuterMatchFn_t
 YbRelationAttrsProcessingState
 YbRemovedAclKind

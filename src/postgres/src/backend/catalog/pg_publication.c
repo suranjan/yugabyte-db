@@ -1014,7 +1014,8 @@ GetAllSchemaPublicationRelations(Oid pubid, PublicationPartOpt pub_partopt)
 }
 
 /*
- * Gets list of publications by its name.
+ * Gets list of publications by its name. With missing_ok, a publication that
+ * does not exist is left out of the list.
  */
 List *
 YBGetPublicationsByNames(List *pubnames, bool missing_ok)
@@ -1027,7 +1028,8 @@ YBGetPublicationsByNames(List *pubnames, bool missing_ok)
 		char	   *pubname = (char *) lfirst(lc);
 		Publication *pub = GetPublicationByName(pubname, missing_ok);
 
-		result = lappend(result, pub);
+		if (pub)
+			result = lappend(result, pub);
 	}
 
 	return result;
